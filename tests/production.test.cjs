@@ -29,7 +29,7 @@ function element(tagName = 'div') {
     appendChild(child) { this.children.push(child); return child; },
     replaceChildren(...children) { this.children = children; },
     querySelector() { return null; }, querySelectorAll() { return []; },
-    click() {}, remove() {}, focus() {}, cloneNode() { return element(tagName); }
+    open: false, showModal() { this.open = true; }, close() { this.open = false; }, click() {}, remove() {}, focus() {}, cloneNode() { return element(tagName); }
   };
 }
 function loadApp() {
@@ -160,4 +160,159 @@ test('HTML contains application DOM IDs and a three-column empty state', () => {
   const html = fs.readFileSync(path.join(projectDir,'index.html'),'utf8');
   for (const match of source.matchAll(/document\.getElementById\("([^"]+)"\)/g)) assert.ok(html.includes(`id="${match[1]}"`),`Missing DOM ID: ${match[1]}`);
   assert.match(html,/<template id="emptyRowTemplate">[\s\S]*?colspan="3"[\s\S]*?<\/template>/);
+});
+
+test('lists each uncatalogued article once while processing all production rows', () => {
+  const app = loadApp();
+  const review = app.elements.get('reviewModels');
+  assert.equal(review.disabled, true);
+  assert.equal(review.classList.contains("review-pulse"), false);
+  const known = 'MT CAB101198198 Cabedal Mizuno Jet 9 10';
+  const rows = [known, 'MT CAB99999 Cabedal Mizuno Jet 9 JR 3', 'CM CAB99999 Cabedal Mizuno Jet 9 JR 2'];
+  const summary = app.importReport(rows.join('\n'));
+  app.context.renderNewModelNotice();
+  const notice = app.elements.get('newModelNotice');
+  const list = app.elements.get('newModelList');
+  const discovery = app.elements.get('discoveryCard');
+  assert.equal(discovery.open, true);
+  assert.equal(notice.hidden, true);
+  const callbacks = new Map();
+  app.context.setTimeout = (fn, ms) => { callbacks.set(ms, fn); return ms; };
+  app.context.clearTimeout = ms => callbacks.delete(ms);
+  const button = app.elements.get('dismissDiscovery');
+  const pointer = {button: 0, isPrimary: true, pointerId: 1};
+  button.listeners.pointerdown(pointer);
+  assert.equal(discovery.classList.contains("confirming"), true);
+  button.listeners.pointerup(pointer);
+  assert.equal(discovery.classList.contains("confirming"), false);
+  assert.equal(callbacks.has(2000), false);
+  review.listeners.click();
+  assert.equal(discovery.open, true);
+  button.listeners.keydown({key: 'Enter', preventDefault() {}});
+  callbacks.get(2000)();
+  assert.equal(app.elements.get('holdLabel').textContent, 'Aviso confirmado');
+  assert.equal(discovery.classList.contains('acknowledged'), true);
+  callbacks.get(850)();
+  assert.equal(discovery.classList.contains('acknowledged'), false);
+  assert.equal(discovery.open, false);
+  assert.equal(notice.hidden, true);
+  assert.equal(review.disabled, false);
+  assert.equal(review.classList.contains("review-pulse"), true);
+  review.listeners.click();
+  assert.equal(notice.hidden, false);
+  assert.equal(discovery.open, false);
+  assert.equal(review.classList.contains("review-pulse"), false);
+  assert.deepEqual(list.children.map(entry => entry.children.slice(0, 3).map(field => field.textContent)), [['CAB99999', '5 pares', 'Cabedal Mizuno Jet 9 JR']]);
+  for (const id of ['MIZUNO', 'INJETADOS']) {
+    assert.equal(summary.modelGroups.find(group => group.id === id).total, 15);
+  }
+  app.elements.get('dismissModelNotice').listeners.click();
+  assert.equal(notice.hidden, true);
+  app.importReport(known);
+  app.context.renderNewModelNotice();
+  assert.equal(review.disabled, true);
+  assert.equal(review.classList.contains("review-pulse"), false);
+  assert.equal(list.children.length, 0);
+  assert.equal(notice.hidden, true);
+});
+
+test('temporary process updates all rows, persists per article and yields to the official catalog', () => {
+  const app = loadApp(), storage = new Map();
+  const api = { getItem: key => storage.get(key), setItem: (k,v) => storage.set(k,v), removeItem: k => storage.delete(k) };
+  app.context.localStorage = api;
+  const report = 'MT CAB99999 Cabedal Mizuno Jet 9 3\nCM CAB99999 Cabedal Mizuno Jet 9 2\nMT CAB99888 Cabedal Outro 7';
+  app.importReport(report);
+  app.context.renderNewModelNotice();
+  const rows = app.elements.get('newModelList').children;
+  function choose(row, value) {
+    const field = rows[row].children[3];
+    field.value = value;
+    field.listeners.change();
+  }
+  choose(0, 'Frequência');
+  choose(1, 'Injetado');
+  const summary = app.context.buildProductionSummary();
+  assert.equal(summary.totalFrequency, 5);
+  assert.equal(summary.totalInjected, 7);
+  assert.equal(summary.totalMizuno, 5);
+  const next = loadApp();
+  next.context.localStorage = api;
+  assert.equal(next.importReport(report).totalInjected, 7);
+  vm.runInContext('MODELOS_CADASTRADOS.set("CAB99888","Outro")', next.context);
+  assert.equal(next.importReport(report).totalInjected, 0);
+  choose(0, '');
+  assert.equal(app.context.buildProductionSummary().totalInjected, 12);
+});
+
+test('remembers acknowledged CAB codes across reloads and alerts only for unseen codes', () => {
+  const saved = new Map();
+  const storage = { getItem: k => saved.get(k), setItem: (k,v) => saved.set(k,v) };
+  const first = loadApp();
+  first.context.localStorage = storage;
+  const row = 'MT CAB99991 Cabedal Azul 4';
+  first.importReport(row);
+  first.context.renderNewModelNotice();
+  let finish;
+  first.context.setTimeout = (fn, ms) => { if (ms === 2000) finish = fn; return ms; };
+  first.elements.get('dismissDiscovery').listeners.pointerdown({button:0, isPrimary:true, pointerId:1});
+  assert.equal(saved.size, 0);
+  finish();
+  const next = loadApp();
+  next.context.localStorage = storage;
+  next.importReport(row);
+  next.context.renderNewModelNotice();
+  assert.equal(next.elements.get('discoveryCard').open, false);
+  assert.equal(next.elements.get('reviewModels').disabled, false);
+  next.importReport(row + '\nMT CAB99992 Cabedal Verde 8');
+  next.context.renderNewModelNotice();
+  assert.equal(next.elements.get('discoveryCard').open, true);
+  assert.equal(next.elements.get('discoveryTitle').textContent, '1 modelo não classificado');
+  next.importReport(row + '\nMT CAB99992 Cabedal Verde 8\nMT CAB99993 Cabedal Preto 5');
+  next.context.renderNewModelNotice();
+  assert.equal(next.elements.get('discoveryTitle').textContent, '2 modelos não classificados');
+  assert.equal(next.elements.get('newModelList').children.length, 3);
+});
+
+test('exports the audit list as an aligned dated text report with the selected processes', () => {
+  const app = loadApp();
+  app.importReport(['MT CAB9001 Cabedal Mizuno Jet 9 3', 'CM CAB9001 Cabedal Mizuno Jet 9 7',
+    'MT CAB9002 Cabedal de nome mais comprido 1', 'MT CAB101198198 Cabedal Mizuno Jet 9 15'].join('\n'));
+  vm.runInContext('temporaryProcesses.set("CAB9002","Frequência")', app.context);
+  const lines = app.context.buildModelListText(new Date(2026, 11, 3, 9, 23)).split('\r\n');
+  assert.deepEqual(lines.slice(0,3), ['MODELOS PARA SEREM CLASSIFICADOS - DATA: 03 DE DEZEMBRO DE 2026 - EMITIDO AS 09:23 - RELATORIO BASE', 'producao-sintetica.txt', '']);
+  assert.equal(lines.length, 7);
+  assert.match(lines[4], /^-+$/);
+  assert.match(lines[5], /^CAB9001 +Cabedal Mizuno Jet 9 +10 pares +INJETADO \(Automático\)$/);
+  assert.match(lines[6], /^CAB9002 +Cabedal de nome mais comprido +1 par +FREQUÊNCIA \(Manual\)$/);
+  assert.equal(lines[3].indexOf('PROCESSO CLASSIFICADO'), lines[6].indexOf('FREQUÊNCIA'));
+});
+
+test('audits cleats by CAB, including manual override, persistence, TXT and automatic fallback', () => {
+  const app = loadApp();
+  const saved = new Map();
+  const storage = { getItem: k => saved.get(k), setItem: (k,v) => saved.set(k,v), removeItem: k => saved.delete(k) };
+  app.context.localStorage = storage;
+  const report = 'MT CAB901 Cabedal Mizuno Jet 9 8\nCM CAB901 Cabedal Mizuno Jet 9 2\nMT CAB902 CAB. CH. FUTSAL 3';
+  app.importReport(report);
+  app.context.renderNewModelNotice();
+  const select = app.elements.get('newModelList').children[0].children[3];
+  assert.ok(select.children.some(option => option.value === 'Chuteiras'));
+  select.value = 'Chuteiras';
+  select.listeners.change();
+  const summary = app.context.buildProductionSummary();
+  assert.equal(summary.totalCleats, 13);
+  assert.equal(summary.totalMizuno, 0);
+  assert.equal(summary.totalInjected, 0);
+  assert.equal(summary.totalFrequency, 13);
+  assert.equal(app.elements.get('totalChuteiras').textContent, '13');
+  const txt = app.context.buildModelListText();
+  assert.match(txt, /CAB901[^\n]*CHUTEIRAS \(Manual\)/);
+  assert.match(txt, /CAB902[^\n]*CHUTEIRAS \(Automático\)/);
+  const next = loadApp();
+  next.context.localStorage = storage;
+  assert.equal(next.importReport(report).totalCleats, 13);
+  select.value = '';
+  select.listeners.change();
+  assert.equal(app.context.buildProductionSummary().totalCleats, 3);
+  assert.equal(app.context.buildProductionSummary().totalInjected, 10);
 });

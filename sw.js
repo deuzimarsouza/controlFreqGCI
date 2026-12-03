@@ -1,7 +1,7 @@
 "use strict";
 
 // Change the version whenever an app file changes. Each release is cached as a set.
-const APP_VERSION = "2026-09-07-21";
+const APP_VERSION = "2026-12-03-26";
 const APP_SCOPE = self.registration.scope;
 const CACHE_PREFIX = `producao-gci-${encodeURIComponent(new URL(APP_SCOPE).pathname)}-`;
 const CACHE_NAME = `${CACHE_PREFIX}${APP_VERSION}`;
@@ -9,7 +9,7 @@ const SHELL_FILES = [
   "index.html", "style.css", "script.js", "pdf-export.js", "pwa.js",
   "vendor/jspdf.umd.min.js", "manifest.webmanifest",
   "src/logo-instituicao.png", "src/book-alt.png", "src/document.png",
-  "src/file-excel.png", "src/upload.png", "src/magic-wand.png",
+  "src/file-excel.png", "src/upload.png", "src/magic-wand.png", "src/problem-solving.webp", "src/check.webp", "src/exit.webp",
   "src/icons/icon-192.png", "src/icons/icon-512.png", "src/icons/icon-maskable-512.png"
 ];
 const SHELL_URLS = SHELL_FILES.map(path => new URL(path, APP_SCOPE).href);

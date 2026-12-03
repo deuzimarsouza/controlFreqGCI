@@ -23,6 +23,103 @@ const MODELOS_INJETADOS_EXATOS = [
   "INTUIT"
 ];
 
+// Catálogo de referência por artigo CAB. Acrescente novos artigos na marca correspondente.
+const MODELOS_CADASTRADOS = new Map([
+  // MIZUNO
+  ["CAB101033033", "Cabedal Mizuno Hawk 6"],
+  ["CAB101038038", "Cabedal Mizuno Atlantis 2"],
+  ["CAB101041041", "Cabedal MIZUNO DYNASTY 5"],
+  ["CAB101043043", "Cabedal Mizuno Jet 8"],
+  ["CAB101053053", "Cabedal MIZUNO EDO CROSS"],
+  ["CAB101057057", "Cabedal Mizuno Vitality 5"],
+  ["CAB101059059", "Cabedal MIZ VICTORY RSP"],
+  ["CAB101065065", "Cabedal MIZUNO Invictus 4"],
+  ["CAB101086086", "Cabedal MIZ HAWK 5/086"],
+  ["CAB101099099", "Cabedal Mizuno Goya/099"],
+  ["CAB101102102", "Cabedal MIZ STREET WIND"],
+  ["CAB101114114", "Cabedal MIZ NEO AURA KNIT"],
+  ["CAB101126126", "Cabedal MIZUNO ORACLE"],
+  ["CAB101132132", "Cabedal Mizuno Legend 5"],
+  ["CAB101133133", "Cabedal Mizuno Glow 3/133"],
+  ["CAB101135135", "Cabedal MIZ. GOYA 3/135"],
+  ["CAB101136136", "Cab. MIZUNO VIRTUE 2/136"],
+  ["CAB101139139", "Cabedal MIZ DYNASTY 8/139"],
+  ["CAB101140140", "Cab. MIZ Wave MIRAI 8/140"],
+  ["CAB101144144", "Cabedal MIZ ENIGMA 3/144"],
+  ["CAB101145145", "Cabedal Miz. Skyrun/145"],
+  ["CAB101146146", "Cabedal MIZ SPACE 6/146"],
+  ["CAB101149149", "Cabedal MIZUNO STRATOS 4"],
+  ["CAB101168168", "Cab. Miz NEO PRYZMA/168"],
+  ["CAB101175175", "Cabedal Miz. Jet 8 Junior"],
+  ["CAB101177177", "Cabedal MIZUNO LIVELY/177"],
+  ["CAB101181181", "Cabedal COOL RIDE 4/181"],
+  ["CAB101182182", "Cabedal WAVE VITALITY 8"],
+  ["CAB101183183", "Cab COOL RIDE 4 JR/183"],
+  ["CAB101185185", "Cab WAVE STRATOS LS/185"],
+  ["CAB101186186", "Cabedal MIZUNO CONNECT 2"],
+  ["CAB101194194", "Cab MZ NEO PRYZMA 2/194"],
+  ["CAB101195195", "Cab. Mz.Wv. Skyway 2/195"],
+  ["CAB101198198", "Cabedal Mizuno Jet 9"],
+  ["CAB101199199", "Cabedal Miz Virtue 3/199"],
+  ["CAB101203203", "Cabedal Mizuno Jet 9 JR"],
+  ["CAB101208208", "Cab.Miz Atlantis 3/208"],
+  ["CAB101210210", "Cabedal Miz Enigma 4/210"],
+  ["CAB101211211", "Cabedal MIZ. BOLD 2/211"],
+  // OLYMPIKUS
+  ["CAB43206446", "Cabedal Corre 5/446"],
+  ["CAB43210417", "Cabedal Treino/417"],
+  ["CAB43226499", "Cabedal Agora / 499"],
+  ["CAB43244493", "Cabedal Ambar/493"],
+  ["CAB43278512", "cabedal Solari/512"],
+  ["CAB43286101", "Cabedal Atmos/101"],
+  ["CAB43293443", "Cabedal Era/443"],
+  ["CAB43298343", "Cabedal Dynamic/343"],
+  ["CAB43299316", "Cabedal Acqua/316"],
+  ["CAB43300495", "Cabedal Wellness 3/495"],
+  ["CAB43303329", "Cabedal Clic/329"],
+  ["CAB43304478", "Cabedal Corre Max 2/478"],
+  ["CAB43320114", "Cabedal Proof 3/114"],
+  ["CAB43336749", "Cab. 130g/749 Ultraleve"],
+  ["CAB43340469", "Cab. Corre Trilha 3/469"],
+  ["CAB43341472", "Cabedal Challenger 6/472"],
+  ["CAB43346463", "Cabedal Qu4dra 2 /463"],
+  ["CAB43386475", "Cabedal Intuit 2/475"],
+  ["CAB43401517", "Cab Corre 5 CIMED 50 ANOS"],
+  ["CAB43405477", "Cabedal Lumina/477"],
+  ["CAB43415483", "Cabedal Supra LV/483"],
+  ["CAB43432488", "Cabedal Percurso/488"],
+  ["CAB43441487", "Cabedal Swift 6/487"],
+  ["CAB43447473", "Cabedal Corre Vento 3/473"],
+  ["CAB43467492", "Cabedal Day 2/492"],
+  ["CAB43489502", "Cabedal Only 3/502"],
+  ["CAB43500491", "Cabedal Veloz 4/491"],
+  ["CAB43510490", "Cabedal Vibra/490"],
+  ["CAB43546486", "Cabedal Atalho/486"],
+  ["CAB43588382", "Cabedal Sagaz/382"],
+  ["CAB43596370", "Cabedal Lance/370"],
+  ["CAB43635546", "Cabedal Corre 5 Strava 27"],
+  ["CAB43667419", "Cabedal Rush/419"],
+  ["CAB43759258", "Cabedal Citrus 2/258"],
+  ["CAB43777397", "Cabedal Corre Supra 2/397"],
+  ["CAB43779235", "Cabedal Neblina/235"],
+  ["CAB43784228", "Cabedal NYX/228"],
+  // UNDER ARMOUR
+  ["CAB3027500", "Cab UA Tribase Reps/500"],
+  ["CAB3027793", "Cabedal UA Skyline 4/793"],
+  ["CAB6006985", "Cab Ua Ch Quicker 2/985"],
+  ["CAB6009888", "Cab UA TribaseReps2SE/888"],
+  ["CAB6014741", "Cabed. UA Starlight 2/741"],
+  ["CAB6014744", "Cabedal UA Sunny/744"],
+  ["CAB6014745", "Cab UA TribaseCross 2 SE"],
+  ["CAB6020660", "Cab UA TRIBASE REPS 3/660"],
+  ["CAB6020663", "Cabedal Ua Ch Fleek/663"],
+  ["CAB6020665", "Cab Ua Char Wing 2 SE/665"],
+  ["CAB6020667", "Cab Ua Charg Slight 4/667"],
+  ["CAB6024807", "Cab. Ua Ch.Nonstop 2/807"],
+  ["CAB6024809", "Cab UA CH QUICKER 3/809"],
+  ["CAB6024815", "Cabedal UA Boundless/815"],
+]);
+
 const MAX_FILE_SIZE = 15 * 1024 * 1024;
 const SUPPORTED_FILE_PATTERN = /\.(txt|relatorio|csv)$/i;
 
@@ -178,6 +275,22 @@ function parseReportNumber(value) {
   return Number.isFinite(number) ? number : 0;
 }
 
+const auditProcesses = ["Injetado", "Frequência", "Chuteiras"];
+const temporaryProcesses = new Map();
+const processStoragePrefix = "gci.processo-temporario.";
+
+function temporaryProcess(article) {
+  if (MODELOS_CADASTRADOS.has(article)) return "";
+  if (!temporaryProcesses.has(article)) {
+    let saved = "";
+    try {
+      saved = localStorage.getItem(processStoragePrefix + article);
+    } catch { /* O navegador pode restringir o armazenamento local. */ }
+    temporaryProcesses.set(article, auditProcesses.includes(saved) ? saved : "");
+  }
+  return temporaryProcesses.get(article);
+}
+
 function separateItems() {
   itensInjetados = [];
   itensMizuno = [];
@@ -186,8 +299,15 @@ function separateItems() {
   itensGerais = [];
 
   for (const item of todosItens) {
-    const identifiedModel = identifySpecialModel(item.descricao);
-    const brandCategory = identifyBrandCategory(item.descricao);
+    const process = temporaryProcess(item.artigo);
+    let identifiedModel = "";
+    if (!process || process === "Injetado") {
+      identifiedModel = identifySpecialModel(item.descricao);
+      if (!identifiedModel && process === "Injetado") identifiedModel = item.descricao;
+    }
+    let brandCategory = identifyBrandCategory(item.descricao);
+    if (process === "Chuteiras") brandCategory = "CHUTEIRA";
+    else if (process && brandCategory === "CHUTEIRA") brandCategory = "";
     const classifiedItem = {
       ...item,
       modeloInjetado: identifiedModel
@@ -226,6 +346,11 @@ function identifyBrandCategory(description) {
   if (isMizunoModel(description)) return "MIZUNO";
   if (isChuteiraModel(description)) return "CHUTEIRA";
   return "";
+}
+
+function automaticAuditProcess(description) {
+  if (identifySpecialModel(description)) return "Injetado";
+  return identifyBrandCategory(description) === "CHUTEIRA" ? "Chuteiras" : "Frequência";
 }
 
 function isMizunoModel(description) {
@@ -314,7 +439,226 @@ function escapeRegex(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+const acknowledgedArticles = new Set();
+const noticeStoragePrefix = "gci.aviso-confirmado.";
+let pendingNoticeArticles = [];
+
+function hasConfirmedNotice(article) {
+  if (acknowledgedArticles.has(article)) return true;
+  try {
+    return localStorage.getItem(noticeStoragePrefix + article) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function collectUnregisteredModels() {
+  const models = new Map();
+  for (const { artigo, descricao, quantidade } of todosItens) {
+    if (MODELOS_CADASTRADOS.has(artigo)) continue;
+    if (!models.has(artigo)) models.set(artigo, { descricao, pares: 0 });
+    models.get(artigo).pares += quantidade;
+  }
+  return models;
+}
+
+function renderNewModelNotice() {
+  const card = document.getElementById("newModelNotice");
+  const list = document.getElementById("newModelList");
+  const models = collectUnregisteredModels();
+  list.replaceChildren();
+  for (const [artigo, { descricao, pares }] of models) {
+    const entry = document.createElement("li");
+    const code = document.createElement("code");
+    code.textContent = artigo;
+    const quantity = document.createElement("strong");
+    quantity.textContent = formatNumber(pares) + (pares === 1 ? " par" : " pares");
+    const name = document.createElement("span");
+    name.textContent = descricao;
+    entry.appendChild(code);
+    entry.appendChild(quantity);
+    entry.appendChild(name);
+    const select = document.createElement("select");
+    select.setAttribute("aria-label", "Processo temporário de " + artigo);
+    const automatic = automaticAuditProcess(descricao);
+    for (const value of ["", ...auditProcesses]) {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = value || "Automático (" + automatic + ")";
+      select.appendChild(option);
+    }
+    select.value = temporaryProcess(artigo);
+    select.addEventListener("change", () => {
+      const choice = select.value;
+      temporaryProcesses.set(artigo, choice);
+      let persistent = true;
+      try {
+        if (choice) localStorage.setItem(processStoragePrefix + artigo, choice);
+        else localStorage.removeItem(processStoragePrefix + artigo);
+      } catch { persistent = false; }
+      separateItems();
+      renderCards();
+      renderTables();
+      renderReportDetails();
+      updateReportStatus(currentReportName);
+      showToast(persistent ? "Classificação atualizada. Totais recalculados." :
+        "Totais recalculados. A escolha vale apenas nesta sessão.");
+    });
+    entry.appendChild(select);
+    list.appendChild(entry);
+  }
+  document.getElementById("noticeCount").textContent = models.size === 1
+    ? "1 artigo novo no relatório" : formatNumber(models.size) + " artigos novos no relatório";
+  card.hidden = true;
+  const discovery = document.getElementById("discoveryCard");
+  resetDiscovery();
+  pendingNoticeArticles = Array.from(models.keys()).filter(article => !hasConfirmedNotice(article));
+  const newCount = pendingNoticeArticles.length;
+  document.getElementById("discoveryTitle").textContent = newCount === 1
+    ? "1 modelo não classificado"
+    : formatNumber(newCount) + " modelos não classificados";
+  if (newCount) {
+    discovery.showModal();
+    holdButton.focus();
+  }
+  const review = document.getElementById("reviewModels");
+  review.disabled = models.size === 0;
+  review.classList.remove("review-pulse");
+  if (newCount) {
+    // Reinicia o realce também em duas importações consecutivas com artigos novos.
+    void review.offsetWidth;
+    review.classList.add("review-pulse");
+  }
+}
+
+function buildModelListText(issuedAt = new Date()) {
+  const date = issuedAt.toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" }).toUpperCase();
+  const time = issuedAt.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+  const header = ["ARTIGO", "MODELO", "PARES", "PROCESSO CLASSIFICADO"];
+  const rows = [header];
+  const widths = header.map(label => label.length);
+
+  for (const [article, { descricao, pares }] of collectUnregisteredModels()) {
+    const manual = temporaryProcess(article);
+    const process = manual || automaticAuditProcess(descricao);
+    const row = [article, descricao.replace(/\s+/g, " ").trim(), formatNumber(pares) + (pares === 1 ? " par" : " pares"),
+      process.toUpperCase() + (manual ? " (Manual)" : " (Automático)")];
+    row.forEach((cell, i) => { widths[i] = Math.max(widths[i], cell.length); });
+    rows.push(row);
+  }
+  const lines = rows.map(row => row.map((cell, i) => i === row.length - 1 ? cell : cell.padEnd(widths[i])).join("    "));
+  const separator = "-".repeat(widths.reduce((sum, width) => sum + width, 0) + 4 * (header.length - 1));
+  lines.splice(1, 0, separator);
+  return [
+    `MODELOS PARA SEREM CLASSIFICADOS - DATA: ${date} - EMITIDO AS ${time} - RELATORIO BASE`,
+    currentReportName, "", ...lines
+  ].join("\r\n");
+}
+
+document.getElementById("downloadModelList").addEventListener("click", () => {
+  const text = buildModelListText();
+  const url = URL.createObjectURL(new Blob(["\uFEFF", text], { type: "text/plain;charset=utf-8" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "Modelos não classificados.txt";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+const discoveryDialog = document.getElementById("discoveryCard");
+const holdButton = document.getElementById("dismissDiscovery");
+const holdLabel = document.getElementById("holdLabel");
+let holdTimer;
+let closeTimer;
+let heldInput = null;
+
+function cancelHold() {
+  clearTimeout(holdTimer);
+  heldInput = null;
+  discoveryDialog.classList.remove("confirming");
+  holdButton.classList.remove("holding");
+  if (!holdButton.classList.contains("confirmed")) holdLabel.textContent = "Segure por 2 s para confirmar";
+}
+
+function resetDiscovery() {
+  clearTimeout(closeTimer);
+  discoveryDialog.classList.remove("acknowledged");
+  holdButton.classList.remove("confirmed");
+  cancelHold();
+  if (discoveryDialog.open) discoveryDialog.close();
+}
+
+function startHold(input) {
+  if (!discoveryDialog.open || heldInput !== null || holdButton.classList.contains("confirmed")) return;
+  heldInput = input;
+  discoveryDialog.classList.add("confirming");
+  holdButton.classList.add("holding");
+  holdLabel.textContent = "Continue segurando…";
+  holdTimer = setTimeout(() => {
+    for (const article of pendingNoticeArticles) {
+      acknowledgedArticles.add(article);
+      try {
+        localStorage.setItem(noticeStoragePrefix + article, "1");
+      } catch { /* A confirmação continua válida nesta sessão. */ }
+    }
+    discoveryDialog.classList.add("acknowledged");
+    holdButton.classList.add("confirmed");
+    cancelHold();
+    holdLabel.textContent = "Aviso confirmado";
+    closeTimer = setTimeout(() => {
+      resetDiscovery();
+      document.getElementById("reviewModels").focus();
+    }, 850);
+  }, 2000);
+}
+
+discoveryDialog.addEventListener("cancel", event => { event.preventDefault(); cancelHold(); });
+holdButton.addEventListener("pointerdown", event => {
+  if (event.button === 0 && event.isPrimary) startHold(event.pointerId);
+});
+for (const type of ["pointerup", "pointerleave", "pointercancel", "lostpointercapture"]) {
+  holdButton.addEventListener(type, event => { if (event.pointerId === heldInput) cancelHold(); });
+}
+holdButton.addEventListener("pointermove", event => {
+  if (event.pointerId !== heldInput) return;
+  const r = holdButton.getBoundingClientRect();
+  if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) cancelHold();
+});
+holdButton.addEventListener("contextmenu", event => event.preventDefault());
+holdButton.addEventListener("keydown", event => {
+  if (event.key !== " " && event.key !== "Enter") return;
+  event.preventDefault();
+  if (!event.repeat) startHold(event.key);
+});
+holdButton.addEventListener("keyup", event => {
+  if (event.key === heldInput) { event.preventDefault(); cancelHold(); }
+});
+holdButton.addEventListener("blur", cancelHold);
+window.addEventListener("blur", cancelHold);
+document.addEventListener("visibilitychange", () => { if (document.hidden) cancelHold(); });
+
+function stopReviewPulse() {
+  document.getElementById("reviewModels").classList.remove("review-pulse");
+}
+
+document.getElementById("newModelNotice").addEventListener("focusin", stopReviewPulse);
+document.getElementById("newModelNotice").addEventListener("click", stopReviewPulse);
+document.getElementById("reviewModels").addEventListener("click", () => {
+  if (discoveryDialog.open) return;
+  stopReviewPulse();
+  document.getElementById("newModelNotice").hidden = false;
+  document.getElementById("dismissModelNotice").focus();
+});
+
+document.getElementById("dismissModelNotice").addEventListener("click", () => {
+  document.getElementById("newModelNotice").hidden = true;
+  document.getElementById("reviewModels").focus();
+});
+
 function renderAll() {
+  renderNewModelNotice();
   renderCards();
   renderTables();
   renderReportDetails();
@@ -426,7 +770,7 @@ function clearStatus() {
 
 function setLoading(isLoading) {
   btnChooseFile.disabled = isLoading;
-  btnChooseFileLabel.textContent = isLoading ? "Processando..." : "Selecionar relatório";
+  btnChooseFileLabel.textContent = isLoading ? "PROCESSANDO..." : "RELATORIO";
   btnChooseFile.setAttribute("aria-busy", String(isLoading));
 }
 
@@ -519,7 +863,7 @@ async function exportProductionSummaryPdf() {
   if (todosItens.length === 0) return;
 
   btnExportPdf.disabled = true;
-  btnExportPdfLabel.textContent = "Gerando PDF...";
+  btnExportPdfLabel.textContent = "GERANDO PDF...";
 
   try {
     const summary = buildProductionSummary();
@@ -539,7 +883,7 @@ async function exportProductionSummaryPdf() {
   } catch (error) {
     setStatus("Não foi possível gerar o resumo em PDF.", "error");
   } finally {
-    btnExportPdfLabel.textContent = "Gerar PDF";
+    btnExportPdfLabel.textContent = "PDF";
     setPdfReady(todosItens.length > 0);
   }
 }
@@ -548,7 +892,7 @@ function exportProductionSummaryExcel() {
   if (todosItens.length === 0) return;
 
   btnExportExcel.disabled = true;
-  btnExportExcelLabel.textContent = "Gerando Excel...";
+  btnExportExcelLabel.textContent = "GERANDO EXCEL...";
 
   try {
     const summary = buildProductionSummary();
@@ -557,7 +901,7 @@ function exportProductionSummaryExcel() {
   } catch (error) {
     setStatus("Não foi possível gerar o resumo em Excel.", "error");
   } finally {
-    btnExportExcelLabel.textContent = "Gerar Excel";
+    btnExportExcelLabel.textContent = "EXCEL";
     setExcelReady(todosItens.length > 0);
   }
 }

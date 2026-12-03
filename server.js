@@ -14,7 +14,7 @@ const PUBLIC_FILES = new Set([
   'index.html', 'style.css', 'script.js', 'pdf-export.js', 'pwa.js',
   'manifest.webmanifest', 'sw.js', 'vendor/jspdf.umd.min.js',
   'src/app-icon-512.png', 'src/logo-instituicao.png', 'src/book-alt.png',
-  'src/document.png', 'src/file-excel.png', 'src/upload.png', 'src/magic-wand.png',
+  'src/document.png', 'src/file-excel.png', 'src/upload.png', 'src/magic-wand.png', 'src/problem-solving.webp', 'src/check.webp', 'src/exit.webp',
   'src/icons/icon-192.png', 'src/icons/icon-512.png',
   'src/icons/icon-maskable-512.png', 'src/icons/icon.svg'
 ]);
@@ -24,6 +24,7 @@ const CONTENT_TYPES = {
   '.js': 'application/javascript; charset=utf-8',
   '.webmanifest': 'application/manifest+json; charset=utf-8',
   '.png': 'image/png',
+  '.webp': 'image/webp',
   '.svg': 'image/svg+xml'
 };
 
