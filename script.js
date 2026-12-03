@@ -2,6 +2,8 @@
 // Para adicionar mais modelos, basta incluir o nome aqui.
 const MODELOS_INJETADOS = [
   "SPACE 5",
+  "JET 9 JR",
+  "JET 9",
   "JET 8 JUNIOR",
   "JET 8",
   "SPACE 6 JUNIOR",
