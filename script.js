@@ -26,6 +26,7 @@ const MODELOS_INJETADOS_EXATOS = [
 // Catálogo de referência por artigo CAB. Acrescente novos artigos na marca correspondente.
 const MODELOS_CADASTRADOS = new Map([
   // MIZUNO
+  ["CAB101095095", "Cabedal MIZ COOL RIDE 3"],
   ["CAB101033033", "Cabedal Mizuno Hawk 6"],
   ["CAB101038038", "Cabedal Mizuno Atlantis 2"],
   ["CAB101041041", "Cabedal MIZUNO DYNASTY 5"],
@@ -57,6 +58,7 @@ const MODELOS_CADASTRADOS = new Map([
   ["CAB101183183", "Cab COOL RIDE 4 JR/183"],
   ["CAB101185185", "Cab WAVE STRATOS LS/185"],
   ["CAB101186186", "Cabedal MIZUNO CONNECT 2"],
+  ["CAB101191191", "Cab MZ NEO AURA KNIT 2"],
   ["CAB101194194", "Cab MZ NEO PRYZMA 2/194"],
   ["CAB101195195", "Cab. Mz.Wv. Skyway 2/195"],
   ["CAB101198198", "Cabedal Mizuno Jet 9"],
