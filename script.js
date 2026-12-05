@@ -374,6 +374,7 @@ function isMizunoModel(description) {
     normalizedDescription.includes("CAB. WAVE") ||
     normalizedDescription.includes("CAB. MZ.WV.") ||
     normalizedDescription.includes("Cab. Mz.Wv.") ||
+    normalizedDescription.includes("Cab.Miz") ||
     normalizedDescription.includes("COOL RIDE")
   );
 }
