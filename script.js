@@ -26,7 +26,6 @@ const MODELOS_INJETADOS_EXATOS = [
 // Catálogo de referência por artigo CAB. Acrescente novos artigos na marca correspondente.
 const MODELOS_CADASTRADOS = new Map([
   // MIZUNO
-  ["CAB101095095", "Cabedal MIZ COOL RIDE 3"],
   ["CAB101033033", "Cabedal Mizuno Hawk 6"],
   ["CAB101038038", "Cabedal Mizuno Atlantis 2"],
   ["CAB101041041", "Cabedal MIZUNO DYNASTY 5"],
@@ -58,7 +57,6 @@ const MODELOS_CADASTRADOS = new Map([
   ["CAB101183183", "Cab COOL RIDE 4 JR/183"],
   ["CAB101185185", "Cab WAVE STRATOS LS/185"],
   ["CAB101186186", "Cabedal MIZUNO CONNECT 2"],
-  ["CAB101191191", "Cab MZ NEO AURA KNIT 2"],
   ["CAB101194194", "Cab MZ NEO PRYZMA 2/194"],
   ["CAB101195195", "Cab. Mz.Wv. Skyway 2/195"],
   ["CAB101198198", "Cabedal Mizuno Jet 9"],
@@ -67,6 +65,7 @@ const MODELOS_CADASTRADOS = new Map([
   ["CAB101208208", "Cab.Miz Atlantis 3/208"],
   ["CAB101210210", "Cabedal Miz Enigma 4/210"],
   ["CAB101211211", "Cabedal MIZ. BOLD 2/211"],
+  ["CAB101095095", "Cabedal MIZ COOL RIDE 3"],
   // OLYMPIKUS
   ["CAB43206446", "Cabedal Corre 5/446"],
   ["CAB43210417", "Cabedal Treino/417"],
@@ -105,7 +104,6 @@ const MODELOS_CADASTRADOS = new Map([
   ["CAB43777397", "Cabedal Corre Supra 2/397"],
   ["CAB43779235", "Cabedal Neblina/235"],
   ["CAB43784228", "Cabedal NYX/228"],
-  ["CAB43529510", "Cabedal Movem / 510"],
   // UNDER ARMOUR
   ["CAB3027500", "Cab UA Tribase Reps/500"],
   ["CAB3027793", "Cabedal UA Skyline 4/793"],
@@ -308,7 +306,7 @@ function separateItems() {
       identifiedModel = identifySpecialModel(item.descricao);
       if (!identifiedModel && process === "Injetado") identifiedModel = item.descricao;
     }
-    let brandCategory = identifyBrandCategory(item.descricao);
+    let brandCategory = identifyBrandCategory(item.descricao, item.artigo);
     if (process === "Chuteiras") brandCategory = "CHUTEIRA";
     else if (process && brandCategory === "CHUTEIRA") brandCategory = "";
     const classifiedItem = {
@@ -344,7 +342,8 @@ function separateItems() {
   }
 }
 
-function identifyBrandCategory(description) {
+function identifyBrandCategory(description, article) {
+  if (article === "CAB101208208") return "MIZUNO";
   if (isUnderArmourModel(description)) return "UNDER_ARMOUR";
   if (isMizunoModel(description)) return "MIZUNO";
   if (isChuteiraModel(description)) return "CHUTEIRA";
@@ -374,7 +373,6 @@ function isMizunoModel(description) {
     normalizedDescription.includes("CAB. WAVE") ||
     normalizedDescription.includes("CAB. MZ.WV.") ||
     normalizedDescription.includes("Cab. Mz.Wv.") ||
-    normalizedDescription.includes("Cab.Miz") ||
     normalizedDescription.includes("COOL RIDE")
   );
 }
