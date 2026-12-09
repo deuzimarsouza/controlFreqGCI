@@ -104,6 +104,9 @@ const MODELOS_CADASTRADOS = new Map([
   ["CAB43777397", "Cabedal Corre Supra 2/397"],
   ["CAB43779235", "Cabedal Neblina/235"],
   ["CAB43784228", "Cabedal NYX/228"],
+  ["CAB43277511", "Cabedal Axis / 511"],
+  ["CAB43307514", "Cabedal Conecta/514"],
+  ["CAB43604507", "Cabedal Yoga/507"],
   // UNDER ARMOUR
   ["CAB3027500", "Cab UA Tribase Reps/500"],
   ["CAB3027793", "Cabedal UA Skyline 4/793"],
